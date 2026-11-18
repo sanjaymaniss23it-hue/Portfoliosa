@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="finBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#F1F5F9" />
+    </linearGradient>
+    <linearGradient id="finCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" rx="16" fill="url(#finBg)" />
+
+  <!-- App Header / Window -->
+  <g transform="translate(60, 40)" filter="url(#softShadow)">
+    <rect width="680" height="420" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+    
+    <!-- Window controls -->
+    <circle cx="28" cy="24" r="5" fill="#EF4444" opacity="0.6"/>
+    <circle cx="44" cy="24" r="5" fill="#F59E0B" opacity="0.6"/>
+    <circle cx="60" cy="24" r="5" fill="#10B981" opacity="0.6"/>
+    <line x1="0" y1="46" x2="680" y2="46" stroke="#F1F5F9" stroke-width="1" />
+    <text x="340" y="28" fill="#64748B" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">FinFlow &bull; Wealth Analytics &amp; Portfolio Dashboard</text>
+
+    <!-- Sidebar Mini -->
+    <rect x="0" y="47" width="150" height="373" rx="0" fill="#F8FAFC" />
+    <line x1="150" y1="47" x2="150" y2="420" stroke="#E2E8F0" stroke-width="1" />
+    
+    <rect x="18" y="70" width="114" height="28" rx="8" fill="#0F172A" />
+    <text x="32" y="88" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600">📊 Overview</text>
+    
+    <text x="32" y="126" fill="#64748B" font-family="system-ui, sans-serif" font-size="11" font-weight="500">💳 Accounts</text>
+    <text x="32" y="158" fill="#64748B" font-family="system-ui, sans-serif" font-size="11" font-weight="500">📈 Investments</text>
+    <text x="32" y="190" fill="#64748B" font-family="system-ui, sans-serif" font-size="11" font-weight="500">🎯 Goals</text>
+    <text x="32" y="222" fill="#64748B" font-family="system-ui, sans-serif" font-size="11" font-weight="500">⚙️ Settings</text>
+
+    <!-- Main Content Area -->
+    <!-- Metric Card 1 -->
+    <rect x="175" y="70" width="155" height="85" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+    <text x="190" y="92" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Total Net Worth</text>
+    <text x="190" y="120" fill="#0F172A" font-family="system-ui, sans-serif" font-size="18" font-weight="800">$142,850</text>
+    <text x="190" y="142" fill="#10B981" font-family="system-ui, sans-serif" font-size="10" font-weight="600">+14.2% this quarter</text>
+
+    <!-- Metric Card 2 -->
+    <rect x="345" y="70" width="155" height="85" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+    <text x="360" y="92" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Monthly Savings</text>
+    <text x="360" y="120" fill="#0F172A" font-family="system-ui, sans-serif" font-size="18" font-weight="800">$4,320</text>
+    <text x="360" y="142" fill="#0284C7" font-family="system-ui, sans-serif" font-size="10" font-weight="600">82% of monthly target</text>
+
+    <!-- Metric Card 3 -->
+    <rect x="515" y="70" width="145" height="85" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+    <text x="530" y="92" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Active Assets</text>
+    <text x="530" y="120" fill="#0F172A" font-family="system-ui, sans-serif" font-size="18" font-weight="800">18 Funds</text>
+    <text x="530" y="142" fill="#64748B" font-family="system-ui, sans-serif" font-size="10">Diversified portfolio</text>
+
+    <!-- Chart Card -->
+    <rect x="175" y="172" width="485" height="135" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+    <text x="195" y="196" fill="#0F172A" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Portfolio Growth Trend</text>
+    
+    <!-- SVG Area Chart -->
+    <path d="M 195 280 Q 260 260, 310 240 T 420 220 T 520 200 T 630 185 L 630 280 L 195 280 Z" fill="#EA580C" fill-opacity="0.08" />
+    <path d="M 195 280 Q 260 260, 310 240 T 420 220 T 520 200 T 630 185" fill="none" stroke="#EA580C" stroke-width="2.5" />
+    <circle cx="630" cy="185" r="4" fill="#EA580C" />
+
+    <!-- Transactions List Card -->
+    <rect x="175" y="322" width="485" height="82" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+    <text x="195" y="344" fill="#0F172A" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Recent Transactions</text>
+    <text x="195" y="366" fill="#475569" font-family="system-ui, sans-serif" font-size="11">⚡ Apple Dividend Payout &bull; Tech Index</text>
+    <text x="580" y="366" fill="#10B981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">+$245.50</text>
+    <text x="195" y="388" fill="#475569" font-family="system-ui, sans-serif" font-size="11">💳 Figma Professional Subscription</text>
+    <text x="580" y="388" fill="#64748B" font-family="system-ui, sans-serif" font-size="11" font-weight="700">-$15.00</text>
+  </g>
+</svg>
