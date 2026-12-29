@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #0a0a0a;
+    --surface: #121212;
+    --border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-muted: #a1a1aa;
+    --status-open: #10b981;
+  }
+
+  html {
+    background-color: #0a0a0a;
+    color: #ffffff;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: transparent;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+/* Global Fluid Noise & Grain wave animations (GPU-accelerated transforms) */
+@keyframes fluidSlowA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(9%, 7%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-5%, 11%, 0) scale(1.04);
+  }
+}
+
+@keyframes fluidSlowB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-10%, 8%, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(-4%, -9%, 0) scale(1.1);
+  }
+}
+
+@keyframes fluidSlowC {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, -10%, 0) scale(1.14);
+  }
+  100% {
+    transform: translate3d(-7%, -4%, 0) scale(0.96);
+  }
+}
+
+.animate-fluid-slow-a {
+  animation: fluidSlowA 22s ease-in-out infinite alternate;
+}
+
+.animate-fluid-slow-b {
+  animation: fluidSlowB 26s ease-in-out infinite alternate;
+}
+
+.animate-fluid-slow-c {
+  animation: fluidSlowC 28s ease-in-out infinite alternate;
+}
+
+/* Subtle topographic contour drift */
+@keyframes contourDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(-18px, -12px, 0) scale(1.07);
+  }
+}
+
+.animate-contour-drift {
+  animation: contourDrift 24s ease-in-out infinite alternate;
+}
+
+/* Smooth infinite marquee edge mask */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+/* Emerald pulse status dot */
+@keyframes statusPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.status-ping {
+  animation: statusPulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Pause fluid & contour motion for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fluid-slow-a,
+  .animate-fluid-slow-b,
+  .animate-fluid-slow-c,
+  .animate-contour-drift,
+  .status-ping {
+    animation: none;
+  }
+}
+
+/* Custom minimal dark obsidian scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Fixed Print Stylesheet: prints ONLY the clean A4/Letter resume sheet */
+@media print {
+  @page {
+    margin: 12mm;
+    size: auto;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  header,
+  main,
+  footer {
+    display: none !important;
+  }
+
+  #resume-print-root {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    z-index: auto !important;
+  }
+
+  #resume-print-dialog {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #resume-sheet {
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+}
